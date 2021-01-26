@@ -1,0 +1,3 @@
+[Blackfynn](blackfynn.com) is a cloud-based data hosting and viewing platform. It is well-equipped for displaying multi-channel iEEG timeseries data and data annotations, and is particularly useful for data sharing and collecting new annotations. 
+
+Data can be uploaded and downloaded from Blackfynn using the Blackfynn API and Python Package. Before you can use the Blackfynn toolkit, you will need to create a Blackfynn account and register a Blackfynn profile on your local machine. 
