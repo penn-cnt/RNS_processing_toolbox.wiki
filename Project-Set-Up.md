@@ -1,8 +1,8 @@
-## System Requirements
+## Requirements
+
 * anaconda >= 3.0
 * Python >= 3.5
 * Matlab >= 2018a
-
 ## Running the toolbox
 
 1. Download or clone the toolbox in a command window: ```clone git@github.com:b-schd/RNS_processing_toolbox.git```  
@@ -12,10 +12,19 @@
 ## Preparing config.json
 
 Before running any toolbox pipelines, you must fill out the config.JSON file with path and subject directory information as follows:
+
 * paths:
    * RNS_RAW_Folder: absolute path to the folder housing all the raw RNS system Data downloaded from NeuroPace.
-   * RNS_DATA_Folder: absolute path to folder that will hold the parsed patient data files. 
+   * RNS_DATA_Folder: absolute path to folder that will hold the parsed patient data files.
+ 
+* boxKeys (optional, if downloading data from NeuroPace box)
+   * CLIENT_ID: OAuth2.0 client ID  for box app
+   * CLIENT_SECRET: OAuth2.0 client secret
+   * ACCESS_TOKEN: box app access token (or developer token)
+   * Folder_ID: ID of box folder holding all NeuroPace patient folders (can be found in URL).
+ 
 * institution: institution name as used in the NeuroPace folder names (eg. UPenn)
+
 * patients: 
    * ID: internal ID 
    * PDMS_ID: NeuroPace-assigned PDMS ID number
@@ -23,10 +32,40 @@ Before running any toolbox pipelines, you must fill out the config.JSON file wit
    * bf_dataset (optional): If using Blackfynn integration, Blackfynn dataset ID
    * bf_package (optional): If using Blackfynn integration, Blackfynn package ID
 
+## Downloading the NeuroPace data from box.com
+
+If you have a small amount of data, you can directly download it from box.com to the ```RNS_RAW_FOLDER``` path. Otherwise, this toolbox uses the box.com sdk to download new NeuroPace data programmatically. You will have to create a box App first, using the following steps: 
+
+1. Go to [developer.box.com](developer.box.com), log into your box account (or create one) and create a new App
+2. Find the Client ID, Client Secret, and access token (or developer token if you keep your app in developer mode) under your app's "Development" tab, and add them to ```config.json```
+3. In your online box.com account, navigate to the NeuroPace folder that contains each patient folder. The folder ID can be found at the end of the URL, paste that into ```config.json```
+
+ 
 ## Parsing the NeuroPace data for analysis
 
-Before using this toolbox, patient data downloaded from NeuroPace must be repackaged into a format that allows for easy manipulation in a matlab or python environment. Repackaged data will be located in the RNS_DATA_folder specified in config.JASON. If this is your first time running the toolbox, or if you need to update the data files, follow the parsing steps below: 
+Before using this toolbox, patient data downloaded from NeuroPace must be repackaged into a format that allows for easy manipulation in a matlab or python environment. Repackaged data will be located in the RNS_DATA_folder specified in config.JASON. If this is your first time running the toolbox, or if you need to update the data files, follow the parsing steps below
 
-1. All patient data downloaded from NeuroPace should be placed in the folder specified by "RNS_RAW_Folder" in the config.JASON file. The NeuroPace folder for each patient should contain an ECoG_Catalog.csv file, a Histograms folder containing hourly and daily event counts, an EpisodeDurations folder containing .csv files detailing episode durations, and a Data folder containing the recorded device files (.dat). 
-2. run ```python process_raw.py```
+1. All patient data downloaded from NeuroPace should be placed in the folder specified by ```RNS_RAW_Folder``` in the ```config.JSON``` file. The NeuroPace folder for each patient should contain an ```ECoG_Catalog.csv``` file, a Histograms folder containing hourly and daily event counts, an EpisodeDurations folder containing .csv files detailing episode durations, and a Data folder containing the recorded device files (.dat).
+ 
+2. run ```python process_raw.py```. This will create a partially de-identified (but not time shifted) version of all RNS files, and will aggregate all .dat files into a single object for future analysis. 
 
+
+After running, process_raw, the structure of your ```RNS_DATA_FOLDER``` will be structured as follows:
+
+````
+RNS_DATA_FOLDER/
+   ptID1/
+      Ecog_Catalog.csv
+      Histograms/
+         Daily_Histograms.csv
+         Hourly_Histograms.csv
+      EpisodeDurations/
+         ptID1_EpisodeDurations_t1234_t5678.csv
+         ...
+      DeviceData/
+         ptID1_deviceData.mat
+         ptID1_deviceData.npz
+
+   ptID2/
+  ....
+````
