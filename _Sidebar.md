@@ -1,6 +1,6 @@
 [Home](Home)
    	 
-[[Project Set Up|Project Set Up]]
+[[Project Setup|Project Setup]]
     
 [[Blackfynn Integration| Blackfynn Integration]]
 	
