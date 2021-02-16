@@ -6,8 +6,8 @@
 ## Running the toolbox
 
 1. Download or clone the toolbox in a command window: ```clone git@github.com:b-schd/RNS_processing_toolbox.git```  
-2. Create a new conda environment using the environment.yml file: ```conda env create -f environment.yml```  
-3. Activate the new conda environment ```conda activate rns_toolbox_env```
+2. Create a new conda environment using the rns_processing_toolbox.yml file: ```conda env create -f rns_processing_toolbox.yml```  
+3. Activate the new conda environment ```conda activate rns_processing_toolbox```
 
 ## Preparing config.json
 
