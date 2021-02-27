@@ -2,7 +2,7 @@
    	 
 [[Project Setup|Project Setup]]
 
-[[Data Pipelines|Data Pipelines]]
+[[Device Data Pipelines|Device Data Pipelines]]
     
 [[Blackfynn Integration| Blackfynn Integration]]
 	
