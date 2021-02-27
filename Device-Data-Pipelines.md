@@ -1,11 +1,11 @@
-## Analysis Pipeline Setup
+### Analysis Pipeline Setup
 
 ```
 addpath(genpath('matlab_tools'))              # add path to matlab tools (alternatively, add to your user path
 config= jsondecode(fileread('config.JSON'));  # read in the configuration file
 ```
 
-## Accessing Patient Data
+### Accessing Patient Data
 ```
 # Use the ptPth function to easily load RNS data:
 ptID = 'ID1234';
@@ -13,11 +13,12 @@ ecogT = readtable(ptPth(ptID, config, 'ecog catalog')); # Table linking events t
 ecogD = matfile(ptPth(ptID, config, 'device data'));    # Contains AllData and EvntIdx matrix
 stimD = load(ptPth(ptID, config, 'device stim'));
 ```
-## Stimulation Detection
+
+### Stimulation Detection
 - Run the **rns_matlab_tools/stim_detection_pipeline.m** to collect stimulation detections for each patient. 
 
 
-## Visualization Tools
+### Visualization Tools
 Pass any scalar, vector, or matrix of data indices into the ```vis_event.m``` function. Each event including the indices will be shown. Press any key to iterate through all events.  
 
 ```
@@ -25,7 +26,7 @@ Pass any scalar, vector, or matrix of data indices into the ```vis_event.m``` fu
 vis_event(AllData, ecogT, StimStartStopIndex)
 ```
 
-## Filter Events that Contain _____
+### Filter Events that Contain _____
 
 Use the `filterWindows.m` function with two matrices containing the start/stop indices for two window sets respectively. The function will return the indices of windows in set 1 that completely contain windows in set two and that completely exclude windows in set 2.
 
