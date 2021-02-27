@@ -55,6 +55,8 @@ After running, process_raw, the structure of your ```RNS_DATA_FOLDER``` will be 
 ````
 RNS_DATA_FOLDER/
    ptID1/
+      Device_Data.mat       # Includes AllData (N_data x 4 int16 matrix), and EventIdx (N_event x 2 matrix)
+      Device_Stim.mat       # Includes StimStartStopTimes, StimStartStopIndex, StimStats
       Ecog_Catalog.csv
       Histograms/
          Daily_Histograms.csv
@@ -62,10 +64,6 @@ RNS_DATA_FOLDER/
       EpisodeDurations/
          ptID1_EpisodeDurations_t1234_t5678.csv
          ...
-      DeviceData/
-         ptID1_deviceData.mat
-         ptID1_deviceData.npz
-
-   ptID2/
+    ptID2/
   ....
 ````
