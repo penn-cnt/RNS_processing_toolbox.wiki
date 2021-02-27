@@ -3,9 +3,11 @@
 * anaconda >= 3.0
 * Python >= 3.5
 * Matlab >= 2018a
+
 ## Running the toolbox
 
-1. Download or clone the toolbox in a command window: ```clone git@github.com:b-schd/RNS_processing_toolbox.git```  
+1. Download or clone the toolbox in a command window: ```clone git@github.com:b-schd/RNS_processing_toolbox.git```.  
+ **If you are not downloading new raw data and are not interacting with Blackfynn, you will not need python functionality, and can skip the next two steps!**
 2. Create a new conda environment using the rns_processing_toolbox.yml file: ```conda env create -f rns_processing_toolbox.yml```  
 3. Activate the new conda environment ```conda activate rns_processing_toolbox```
 
@@ -47,9 +49,7 @@ Before using this toolbox, patient data downloaded from NeuroPace must be repack
 
 1. All patient data downloaded from NeuroPace should be placed in the folder specified by ```RNS_RAW_Folder``` in the ```config.JSON``` file. The NeuroPace folder for each patient should contain an ```ECoG_Catalog.csv``` file, a Histograms folder containing hourly and daily event counts, an EpisodeDurations folder containing .csv files detailing episode durations, and a Data folder containing the recorded device files (.dat).
  
-2. run ```python process_raw.py```. This will create a partially de-identified (but not time shifted) version of all RNS files, and will aggregate all .dat files into a single object for future analysis. 
-
-
+2. cd into RNS_processing_toolbox/rns_py_tools, then run ```python process_raw.py```. This will create a partially de-identified (but not time shifted) version of all RNS files, and will aggregate all .dat files into a single object for future analysis. 
 After running, process_raw, the structure of your ```RNS_DATA_FOLDER``` will be structured as follows:
 
 ````
