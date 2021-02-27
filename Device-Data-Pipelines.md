@@ -1,3 +1,5 @@
+A typical workflow will include loading in the configuration file then accessing patient data. Other common analysis tasks may include visualizing distinct events, and filtering for events that include particular features (such as stimulation artifacts). A brief demonstration for each of these workflow steps continues below. 
+
 ### Analysis Pipeline Setup
 
 ```
@@ -15,15 +17,16 @@ stimD = load(ptPth(ptID, config, 'device stim'));
 ```
 
 ### Stimulation Detection
-- Run the **rns_matlab_tools/stim_detection_pipeline.m** to collect stimulation detections for each patient. 
-
-
+- Run the **rns_matlab_tools/stim_detection_pipeline.m** to collect stimulation detections for each patient. Note, once this pipeline is run, a Device_Stim.mat file will be stored in the patient's root folder for future access.
 ### Visualization Tools
 Pass any scalar, vector, or matrix of data indices into the ```vis_event.m``` function. Each event including the indices will be shown. Press any key to iterate through all events.  
 
 ```
-# Example1: show all events containing stimulations
+# Example 1: show all events containing stimulations
 vis_event(AllData, ecogT, StimStartStopIndex)
+
+# Example 2: Show the third ECoG event
+vis_event(allData, ecogT, ecogT.EventStartIdx(3)
 ```
 
 ### Filter Events that Contain _____
