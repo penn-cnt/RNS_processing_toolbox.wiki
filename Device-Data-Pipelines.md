@@ -28,7 +28,7 @@ vis_event(AllData, ecogT, StimStartStopIndex)
 
 ### Filter Events that Contain _____
 
-Use the `filterWindows.m` function with two matrices containing the start/stop indices for two window sets respectively. The function will return the indices of windows in set 1 that completely contain windows in set two and that completely exclude windows in set 2.
+Use the `filterWindows.m` function with two matrices containing the start/stop indices for two window sets respectively. The function will return the indices of windows in set 1 that completely contain windows in set 2 and that completely exclude windows in set 2.
 
 ```
 % Example:
