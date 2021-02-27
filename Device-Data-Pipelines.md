@@ -1,0 +1,47 @@
+## Analysis Pipeline Setup
+
+```
+addpath(genpath('matlab_tools'))              # add path to matlab tools (alternatively, add to your user path
+config= jsondecode(fileread('config.JSON'));  # read in the configuration file
+```
+
+## Accessing Patient Data
+```
+# Use the ptPth function to easily load RNS data:
+ptID = 'ID1234';
+ecogT = readtable(ptPth(ptID, config, 'ecog catalog')); # Table linking events to data index
+ecogD = matfile(ptPth(ptID, config, 'device data'));    # Contains AllData and EvntIdx matrix
+stimD = load(ptPth(ptID, config, 'device stim'));
+```
+## Stimulation Detection
+- Run the **rns_matlab_tools/stim_detection_pipeline.m** to collect stimulation detections for each patient. 
+
+
+## Visualization Tools
+Pass any scalar, vector, or matrix of data indices into the ```vis_event.m``` function. Each event including the indices will be shown. Press any key to iterate through all events.  
+
+```
+# Example1: show all events containing stimulations
+vis_event(AllData, ecogT, StimStartStopIndex)
+```
+
+## Filter Events that Contain _____
+
+Use the `filterWindows.m` function with two matrices containing the start/stop indices for two window sets respectively. The function will return the indices of windows in set 1 that completely contain windows in set two and that completely exclude windows in set 2.
+
+```
+% Example:
+% Retrieve indices of all scheduled events that include or exclude
+% stimulation windows. Filter windows takes two sets of windows (or a set
+% of windows and a vector of points), and returns indices of the first
+% window set that include and exclude the windows or points in the second
+% set.
+
+% Get start and stop indices of all secheduled events
+i_sched = find(strcmp(ecogT.ECoGTrigger, 'Scheduled'));
+evntIdx= ecogT{i_sched, {'EventStartIdx', 'EventEndIdx'}};
+
+[incl, excl] = filterWindows(evntIdx, StimStartStopIndex); 
+
+% Visualize all scheduled events that do not contain stimulation
+vis_event(AllData, ecogT, evntIdx(excl))
