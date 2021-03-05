@@ -16,7 +16,7 @@
 Before running any toolbox pipelines, you must fill out the config.JSON file with path and subject directory information as follows:
 
 * paths:
-   * RNS_RAW_Folder: absolute path to the folder housing all the raw RNS system Data downloaded from NeuroPace.
+   * RNS_RAW_Folder: absolute path to the folder housing all the raw RNS system Data downloaded from NeuroPace (not required for Matlab functionality).
    * RNS_DATA_Folder: absolute path to folder that will hold the parsed patient data files.
  
 * boxKeys (optional, if downloading data from NeuroPace box)
