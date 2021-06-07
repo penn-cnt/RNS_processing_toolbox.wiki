@@ -4,5 +4,5 @@
 
 [[Device Data Pipelines|Device Data Pipelines]]
     
-[[Blackfynn Integration| Blackfynn Integration]]
+[[Pennsieve Integration| Pennsieve Integration]]
 	
