@@ -8,7 +8,7 @@
 3. Configure the Pennsieve agent, following the [steps outlined here](https://developer.blackfynn.io/agent/agent_tutorial.html) (NOTE: This tutorial is from blackfynn, the precursor to Pennseive. Anywhere you see "blackfynn_agent", replace it with "pennsieve")
 
 ## Upload RNS data to Pennsieve
-The 'pennsieve_pipeline.py` script will upload any new raw timeseries data found in the RNS_RAW_DATA directory (see [Setup]) to Pennseive
+The 'pennsieve_pipeline.py` script will upload any new raw timeseries data found in the RNS_RAW_DATA directory (see [Project Setup](Project Setup)) to Pennseive
 
 1. activate the rns environment on your commandline `conda activate rns_processing_toolbox`
 2. cd into RNS_processing_toolbox/rns_py_tools 
