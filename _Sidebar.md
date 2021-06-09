@@ -5,4 +5,6 @@
 [[Device Data Pipelines|Device Data Pipelines]]
     
 [[Pennsieve Integration| Pennsieve Integration]]
+
+[[Contributing| Contributing]]
 	
