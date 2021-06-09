@@ -7,7 +7,7 @@
 ## Running the toolbox
 
 1. Download or clone the toolbox in a command window: ```clone git@github.com:b-schd/RNS_processing_toolbox.git```.  
- **If you are not downloading new raw data and are not interacting with Blackfynn, you will not need python functionality, and can skip the next two steps!**
+ **If you are not downloading new raw data and are not interacting with Pennsieve, you will not need python functionality, and can skip the next two steps!**
 2. Create a new conda environment using the rns_processing_toolbox.yml file: ```conda env create -f rns_processing_toolbox.yml```  
 3. Activate the new conda environment ```conda activate rns_processing_toolbox```
 
@@ -31,8 +31,8 @@ Before running any toolbox pipelines, you must fill out the config.JSON file wit
    * ID: internal ID 
    * PDMS_ID: NeuroPace-assigned PDMS ID number
    * Initials: Initials used in NeuroPace file names
-   * bf_dataset (optional): If using Blackfynn integration, Blackfynn dataset ID
-   * bf_package (optional): If using Blackfynn integration, Blackfynn package ID
+   * pnsv_dataset (optional): If using Pennsieve integration, Pennsieve dataset ID
+   * pnsv_package (optional): If using Pennsieve integration, Pennsieve package ID
 
 ## Downloading the NeuroPace data from box.com
 
