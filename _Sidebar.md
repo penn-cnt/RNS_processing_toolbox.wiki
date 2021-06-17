@@ -2,9 +2,9 @@
    	 
 [[Project Setup|Project Setup]]
 
-[[Device Data Pipelines|Device Data Pipelines]]
+[[Device Data Pipelines (MATLAB) |Device Data Pipelines]]
     
-[[Pennsieve Integration| Pennsieve Integration]]
+[[Pennsieve Integration (Python)| Pennsieve Integration]]
 
 [[Contributing| Contributing]]
 	
