@@ -7,7 +7,7 @@ The toolbox is split into python and matlab pipelines and toolsets. Python pipel
 Check out the [Project Setup](https://github.com/b-schd/RNS_processing_toolbox/wiki/Project-Setup) page to get started. 
 
 ### Python Pipelines 
-Python pipelines data flowchart:
+Data organization and python pipelines data flowchart:
 ![python pipelines data flowchart](https://github.com/b-schd/RNS_processing_toolbox/blob/f1c3a1835d7c1d672f8f2c57c13060c801201b89/props/data_system.png)
 - raw_processing: load in data from Box, de-identify .csv files, aggregate device data
 - pensieve_pipeline (in progress): upload data to blackfynn, upload annotations
