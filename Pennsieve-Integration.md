@@ -1,5 +1,3 @@
-### <**UNDER CONSTRUCTION**>
-
 [Pennsieve](https://docs.pennsieve.io) is a secure, cloud-based data hosting and viewing platform. It is well-equipped for displaying multi-channel iEEG timeseries data and data annotations, and is particularly useful for data sharing and collecting new annotations. The RNS processing toolbox has pipelines to upload/download RNS data and to upload/download annotations.  
 
 ## First Time Set Up- Pennsieve account + Pennsieve agent
