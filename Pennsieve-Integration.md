@@ -19,3 +19,5 @@ As of June 2021, a dataset append function was not available on the Pennsieve pl
 
 The .dat format provided by NeuroPace does not need to be modified, and a .lay file will accompany the .dat uploads for each monthly folder. 
 
+More documentation on the Pennsieve python library can be found [here](https://developer.blackfynn.io/python/latest/index.html)
+
