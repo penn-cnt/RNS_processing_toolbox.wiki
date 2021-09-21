@@ -15,9 +15,11 @@ The 'pennsieve_pipeline.py` script will upload any new raw timeseries data found
 
 ## Pennsieve Organizational Details
 
-As of June 2021, a dataset append function was not available on the Pennsieve platform. Thus, patient data will be uploaded to monthly folders, named as HUP123_2020_01, HUP123_2020_02, ... etc. 
+* As of June 2021, a dataset append function was not available on the Pennsieve platform. Thus, patient data will be uploaded to monthly folders, named as HUP123_2020_01, HUP123_2020_02, ... etc. 
 
-The .dat format provided by NeuroPace does not need to be modified, and a .lay file will accompany the .dat uploads for each monthly folder. 
+* All times will be uploaded as UTC (Coordinated Universal Time). This is important as ordering of events is preserved through daylight savings time or during travel among different time zones. 
 
-More documentation on the Pennsieve python library can be found [here](https://developer.blackfynn.io/python/latest/index.html)
+* The .dat format provided by NeuroPace does not need to be modified, and a .lay file will accompany the .dat uploads for each monthly folder. 
+
+* More documentation on the Pennsieve python library can be found [here](https://developer.blackfynn.io/python/latest/index.html)
 
