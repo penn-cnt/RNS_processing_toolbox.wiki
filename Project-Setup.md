@@ -38,7 +38,7 @@ Before running any toolbox pipelines, you must fill out the config.JSON file wit
 
 If you have a small amount of data, you can directly download it from box.com to the ```RNS_RAW_FOLDER``` path. Otherwise, this toolbox uses the box.com sdk to download new NeuroPace data programmatically. You will have to create a box App first, using the following steps: 
 
-1. Go to [developer.box.com](developer.box.com), log into your box account (or create one) and create a new App
+1. Go to [developer.box.com](http://developer.box.com), log into your box account (or create one) and create a new App
 2. Find the Client ID, Client Secret, and access token (or developer token if you keep your app in developer mode) under your app's "Development" tab, and add them to ```config.json```
 3. In your online box.com account, navigate to the NeuroPace folder that contains each patient folder. The folder ID can be found at the end of the URL, paste that into ```config.json```
 
