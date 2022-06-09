@@ -4,13 +4,16 @@ A typical workflow will include loading in the configuration file then accessing
 
 ```
 addpath(genpath('matlab_tools'))              # add path to matlab tools (alternatively, add to your user path
-config= jsondecode(fileread('config.JSON'));  # read in the configuration file
+rns_config= jsondecode(fileread('config.JSON'));  # read in the configuration file
 ```
 
 ### Accessing Patient Data
 ```
-# Use the ptPth function to easily load RNS data:
+# Load all relevant patient information
 ptID = 'ID1234';
+[ecogT, ecogD, stims, histT, pdms] = loadRNSptData(ptID, rns_config)
+
+# Alternatively, use the ptPth function to easily load RNS data:
 ecogT = readtable(ptPth(ptID, config, 'ecog catalog')); # Table linking events to data index
 ecogD = matfile(ptPth(ptID, config, 'device data'));    # Contains AllData and EvntIdx matrix
 stimD = load(ptPth(ptID, config, 'device stim'));
