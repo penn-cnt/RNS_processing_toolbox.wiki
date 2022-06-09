@@ -4,14 +4,14 @@
 * Python >= 3.5
 * Matlab >= 2018a
 
-## Running the toolbox
+## 1. Environment Setup
 
 1. Download or clone the toolbox in a command window: ```clone git@github.com:b-schd/RNS_processing_toolbox.git```.  
  **If you are not downloading new raw data and are not interacting with Pennsieve, you will not need python functionality, and can skip the next two steps!**
 2. Create a new conda environment using the rns_processing_toolbox.yml file: ```conda env create -f rns_processing_toolbox.yml```  
 3. Activate the new conda environment ```conda activate rns_processing_toolbox```
 
-## Preparing config.json
+## 2. Preparing config.json
 
 Before running any toolbox pipelines, you must fill out the config.JSON file with path and subject directory information as follows:
 
@@ -34,9 +34,8 @@ Before running any toolbox pipelines, you must fill out the config.JSON file wit
    * pnsv_dataset (optional): If using Pennsieve integration, Pennsieve dataset ID
    * pnsv_package (optional): If using Pennsieve integration, Pennsieve package ID
 
-## Downloading the NeuroPace data from box.com
-
-
+## 3. Downloading the NeuroPace data from box.com
+ 
 * _Option 1- Direct Download_: If you have a small amount of data, you can directly download it from box.com to the ```RNS_RAW_FOLDER``` path. 
 
 * _Option 2- Use Box Drive_: Download [Box Drive](https://www.box.com/resources/downloads) to your computer and sign into your box account. set the ```RNS_RAW_FOLDER``` to the location of the mounted Neuropace box folder (e.g. '/Users/mycomputer/Library/CloudStorage/Box-Box/UPenn IRB 12345 - RNS System Data EXTERNAL #PHI')
