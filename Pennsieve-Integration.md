@@ -3,7 +3,7 @@
 ## First Time Set Up- Pennsieve account + Pennsieve agent
 1. Create a [Pennsieve account](https://app.pennsieve.io) online if you don't have one already
 2. Install the latest release of the [Pennseive agent](https://docs.pennsieve.io/docs/the-pennsieve-agent). The agent is a command line interface that helps connect your online account to your local computer. 
-3. Configure the Pennsieve agent, following the [steps outlined here](https://developer.blackfynn.io/agent/agent_tutorial.html) (NOTE: This tutorial is from blackfynn, the precursor to Pennseive. Anywhere you see "blackfynn_agent", replace it with "pennsieve")
+3. Configure the Pennsieve agent, following the [steps outlined here](https://docs.pennsieve.io/docs/configuring-the-client-credentials) 
 
 ## Upload RNS data to Pennsieve
 The 'pennsieve_pipeline.py` script will upload any new raw timeseries data found in the RNS_RAW_DATA directory (see [[Project Setup|Project Setup]]) to Pennseive
