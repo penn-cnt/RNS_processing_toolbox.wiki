@@ -60,8 +60,9 @@ After running, process_raw, the structure of your ```RNS_DATA_FOLDER``` will be 
 RNS_DATA_FOLDER/
    ptID1/
       Device_Data.mat       # Includes AllData (N_data x 4 int16 matrix), and EventIdx (N_event x 2 matrix)
-      Device_Stim.mat       # Includes StimStartStopTimes, StimStartStopIndex, StimStats (times in UTC)
       Ecog_Catalog.csv
+      Annotations/
+         Device_Stim.mat    # Includes StimStartStopTimes, StimStartStopIndex, StimStats (times in UTC)
       Histograms/           # The following folders may not be included, depending on your data sharing agreement
          Daily_Histograms.csv
          Hourly_Histograms.csv
